@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: opencode-server
+    env: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /global/health
+    envVars:
+      - key: OPENCODE_SERVER_USERNAME
+        value: opencode
+      - key: OPENCODE_SERVER_PASSWORD
+        generateValue: true
+      - key: XDG_DATA_HOME
+        value: /var/data/xdg/data
+      - key: XDG_CONFIG_HOME
+        value: /var/data/xdg/config
+      - key: XDG_STATE_HOME
+        value: /var/data/xdg/state
+      - key: XDG_CACHE_HOME
+        value: /var/data/xdg/cache
+    disk:
+      name: opencode-data
+      mountPath: /var/data
+      sizeGB: 10
